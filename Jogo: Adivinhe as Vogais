@@ -1,0 +1,58 @@
+import java.util.Scanner;
+
+public class JogoVogais {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[] letras = {'a', 'e', 'i', 'o', 'u'};
+        int rodada = 1;
+        int totalPontos = 0;
+
+        System.out.println("🎮 Bem-vindo ao Jogo das Vogais!");
+        System.out.print("Quantas rodadas você quer jogar? ");
+        int numRodadas = scanner.nextInt();
+        scanner.nextLine(); // limpa o buffer
+
+        while (rodada <= numRodadas) {
+            int[] vogais = new int[5]; // contagem por rodada
+            int pontosRodada = 0;
+
+            System.out.println("\n🔁 Rodada " + rodada);
+            System.out.print("Digite uma frase: ");
+            String texto = scanner.nextLine().toLowerCase();
+
+            // Conta as vogais
+            for (int i = 0; i < texto.length(); i++) {
+                char c = texto.charAt(i);
+                switch (c) {
+                    case 'a': vogais[0]++; break;
+                    case 'e': vogais[1]++; break;
+                    case 'i': vogais[2]++; break;
+                    case 'o': vogais[3]++; break;
+                    case 'u': vogais[4]++; break;
+                }
+            }
+
+            // Adivinhação
+            System.out.println("Tente adivinhar quantas vezes cada vogal aparece:");
+            for (int i = 0; i < letras.length; i++) {
+                System.out.print("Vogal '" + letras[i] + "': ");
+                int palpite = scanner.nextInt();
+
+                if (palpite == vogais[i]) {
+                    System.out.println("✅ Acertou!");
+                    pontosRodada++;
+                } else {
+                    System.out.println("❌ Errou. O correto era " + vogais[i]);
+                }
+            }
+
+            totalPontos += pontosRodada;
+            System.out.println("🎯 Pontos nesta rodada: " + pontosRodada);
+            scanner.nextLine(); // limpa o buffer
+            rodada++;
+        }
+
+        System.out.println("\n🏁 Fim do jogo! Pontuação total: " + totalPontos + " ponto(s).");
+        scanner.close();
+    }
+}
